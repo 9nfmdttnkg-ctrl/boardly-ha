@@ -1,0 +1,17 @@
+name: Boardly
+version: "0.1.0"
+slug: boardly
+description: Self-hosted monday.com-style boards, kanban and automations (beta)
+url: https://example.invalid/boardly
+arch:
+  - amd64
+  - aarch64
+  - armv7
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:view-dashboard-outline
+panel_title: Boardly
+panel_admin: false
