@@ -12,7 +12,8 @@ from flask import Flask, g, jsonify, request, send_from_directory
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("BOARDLY_DB", os.path.join(HERE, "boards.db"))
 
-app = Flask(__name__, static_folder=os.path.join(HERE, "static"), static_url_path="/static")
+app = Flask(__name__, static_folder=None)
+ASSETS = {"app.js", "style.css"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS boards(
@@ -162,7 +163,14 @@ def run_automations(item_id, changed):
 # ------------------------------------------------------------------ routes: pages
 @app.get("/")
 def index():
-    return send_from_directory(app.static_folder, "index.html")
+    return send_from_directory(HERE, "index.html")
+
+
+@app.get("/static/<name>")
+def assets(name):
+    if name not in ASSETS:
+        return jsonify(error="not found"), 404
+    return send_from_directory(HERE, name)
 
 
 # ------------------------------------------------------------------ routes: boards
