@@ -13,4 +13,4 @@ Updating after changes: edit the files, bump `version` in config.yaml, then Chec
 Data lives in the add-on's /data (`boards.db`) and is part of HA backups. Uninstalling removes it.
 
 ## Run without HA (for testing)
-    pip install -r requirements.txt && python app.py   #
+    pip install -r requirements.txt && python app.py   # http://127.0.0.1:5000
